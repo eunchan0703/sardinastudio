@@ -68,8 +68,8 @@
       Studio — what we handle, why, and how it is protected.
       <strong>What is handled differs from game to game.</strong></p>
     <ul class="meta">
-      <li><b>Effective</b> 17 November 2026</li>
-      <li><b>Revised</b> Added Nyangtori access logs (access time and IP address, 3 months) (previous version effective 8 November 2026)</li>
+      <li><b>Effective</b> 30 November 2026</li>
+      <li><b>Revised</b> Simplified the countries where Nyangtori information is transferred and stored to “countries where Google has data centers”; added deletion of guest accounts after one year without access (previous version effective 17 November 2026)</li>
     </ul>
   </div>
 
@@ -266,7 +266,7 @@
       <table>
         <tbody>
           <tr><td data-label="">Recipient</td><td data-label="">Google LLC (Firebase) — <a href="https://firebase.google.com/support/privacy" rel="noopener">firebase.google.com/support/privacy</a></td></tr>
-          <tr><td data-label="">Countries</td><td data-label="">Republic of Korea (Seoul region) and other countries where Google has data centers, such as the United States</td></tr>
+          <tr><td data-label="">Countries</td><td data-label="">Countries where Google has data centers</td></tr>
           <tr><td data-label="">When and how</td><td data-label="">Continuously while you play, over encrypted connections (HTTPS)</td></tr>
           <tr><td data-label="">Items and purpose</td><td data-label="">As in the table above</td></tr>
           <tr><td data-label="">Retention</td><td data-label="">Until you delete your account, except for records with their own period in section 7</td></tr>
@@ -349,11 +349,11 @@
     <h2><span class="num">07</span> Retention and Deletion</h2>
     <ul>
       <li>Information stored on your device is <strong>deleted when you uninstall the app</strong>.</li>
-      <li>Information stored on the backend is retained until you request deletion.</li>
+      <li>Information stored on the backend is retained until you request deletion. However, a Nyangtori <strong>guest account</strong> (an account not linked to a Google account) and its game progress are deleted after <strong>one year without access</strong>.</li>
       <li>Statistical information is retained in a non-identifying form to improve the service.</li>
           <li>In Nyangtori, <strong>Settings &gt; Delete account</strong> <strong>immediately deletes</strong> the server account, progress copy, currency, mail, records and sign-in account. <strong>Legally retained transaction records</strong> are the exception: they are kept under a pseudonym for the period the law requires, then deleted.</li>
           <li>Nyangtori <strong>transaction records</strong> (results of draws, merges, mail claims and so on) are kept on the game server for <strong>31 days</strong> and then deleted automatically.</li>
-          <li>Nyangtori <strong>legally retained transaction records</strong> are moved to separate storage (Google BigQuery, Seoul region): transactions involving payments or rubies and ruby/key draws are kept for <strong>5 years</strong> (Enforcement Decree of the Korean Act on Consumer Protection in Electronic Commerce, Article 6 — records of payment and supply of goods, 5 years); ad and free draws for <strong>1 year</strong> (handling probability disputes). They are then deleted automatically.</li>
+          <li>Nyangtori <strong>legally retained transaction records</strong> are moved to separate storage (Google BigQuery): transactions involving payments or rubies and ruby/key draws are kept for <strong>5 years</strong> (Enforcement Decree of the Korean Act on Consumer Protection in Electronic Commerce, Article 6 — records of payment and supply of goods, 5 years); ad and free draws for <strong>1 year</strong> (handling probability disputes). They are then deleted automatically.</li>
           <li>Nyangtori <strong>access logs</strong> (access time and IP address) are kept for <strong>3 months</strong> (Enforcement Decree of the Korean Protection of Communications Secrets Act, Article 41 — internet log records and access location tracking data, 3 months) and then deleted automatically. Logs already written remain until then even if you delete your account.</li>
           <li>Nyangtori <strong>server operation logs</strong> are kept for <strong>30 days</strong> and then deleted automatically. Logs already written remain until then even if you delete your account.</li>
           <li>Nyangtori <strong>usage statistics</strong> are kept for up to <strong>14 months</strong> and <strong>crash reports</strong> for <strong>90 days</strong>, then deleted automatically.</li>
