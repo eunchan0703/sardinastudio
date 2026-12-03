@@ -127,27 +127,25 @@ except Exception as e:
     old_html = []
     print("⚠ main 브랜치를 못 읽어 옛 주소 대조를 건너뛴다 —", e)
 
-# ③ 언어 단추 — X.html ↔ X-en.html, 홈은 ./ ↔ index-en.html
-def pair(name):
-    if name == "404.html":
-        return None
-    return name[:-8] + ".html" if name.endswith("-en.html") else name[:-5] + "-en.html"
+# ③ 언어 단추 — X.html ↔ X-en.html (↔ X-ja.html 이 있는 장만), 홈은 ./ ↔ index-en.html
+#   기대값은 생성기의 variants 를 그대로 쓴다 — 규칙을 두 벌로 적으면 어긋난다
+sys.path.insert(0, ROOT)
+from _gen import variants
 
 norm = lambda h: "index.html" if h in ("./", "") else h
 for name, p in parsed.items():
     if not p.lang_links:
         problems.append(f"{name}: 언어 단추가 없다")
         continue
-    other = pair(name)
-    if other is None:
+    if name == "404.html":
         continue
-    ko, en = (name, other) if not name.endswith("-en.html") else (other, name)
-    for lang, href in p.lang_links:
-        want = ko if lang == "ko" else en
-        if norm(href) != want:
-            problems.append(f"{name}: 언어 단추 {lang} → {href} (기대: {want})")
-    if not os.path.exists(os.path.join(ROOT, other)):
-        problems.append(f"{name}: 짝 장 {other} 이 없다")
+    want = {l: norm(h) for l, h in variants(name).items()}
+    got = {l: norm(h) for l, h in p.lang_links}
+    if got != want:
+        problems.append(f"{name}: 언어 단추 {got} (기대: {want})")
+    for other in want.values():
+        if not os.path.exists(os.path.join(ROOT, other)):
+            problems.append(f"{name}: 짝 장 {other} 이 없다")
 
 # ⑤ 바깥 링크(선택)
 if "--online" in sys.argv:

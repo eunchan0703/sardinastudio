@@ -67,17 +67,31 @@
   <url><loc>https://eunchan0703.github.io/sardinastudio/privacy.html</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://eunchan0703.github.io/sardinastudio/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://eunchan0703.github.io/sardinastudio/privacy-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://eunchan0703.github.io/sardinastudio/privacy-ja.html"/>
   </url>
   <url><loc>https://eunchan0703.github.io/sardinastudio/privacy-en.html</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://eunchan0703.github.io/sardinastudio/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://eunchan0703.github.io/sardinastudio/privacy-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://eunchan0703.github.io/sardinastudio/privacy-ja.html"/>
+  </url>
+  <url><loc>https://eunchan0703.github.io/sardinastudio/privacy-ja.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://eunchan0703.github.io/sardinastudio/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eunchan0703.github.io/sardinastudio/privacy-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://eunchan0703.github.io/sardinastudio/privacy-ja.html"/>
   </url>
   <url><loc>https://eunchan0703.github.io/sardinastudio/terms.html</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://eunchan0703.github.io/sardinastudio/terms.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://eunchan0703.github.io/sardinastudio/terms-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://eunchan0703.github.io/sardinastudio/terms-ja.html"/>
   </url>
   <url><loc>https://eunchan0703.github.io/sardinastudio/terms-en.html</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://eunchan0703.github.io/sardinastudio/terms.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://eunchan0703.github.io/sardinastudio/terms-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://eunchan0703.github.io/sardinastudio/terms-ja.html"/>
+  </url>
+  <url><loc>https://eunchan0703.github.io/sardinastudio/terms-ja.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://eunchan0703.github.io/sardinastudio/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eunchan0703.github.io/sardinastudio/terms-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://eunchan0703.github.io/sardinastudio/terms-ja.html"/>
   </url>
 </urlset>

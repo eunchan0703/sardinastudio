@@ -333,6 +333,16 @@ STR = dict(
     ),
 )
 
+# 일본어 — 법적 고지(방침 · 약관)만 있다. 다른 장의 링크는 영어 장으로 간다(page_name).
+# 껍데기(머리 · 바닥 · 언어 단추)가 쓰는 칸만 옮기고 나머지는 영어 칸을 그대로 둔다.
+STR["ja"] = dict(STR["en"],
+    lang="ja", skip="本文へ移動", nav_label="メインメニュー", lang_label="言語",
+    home="ホーム", games="ゲーム", studio="スタジオ", support="サポート",
+    privacy="プライバシーポリシー", terms="利用規約", delete="アカウント削除", faq="よくある質問",
+    foot_nav="フッターメニュー")
+JA_SLUGS = ("privacy", "terms")
+LOCALE = dict(ko="ko_KR", en="en_US", ja="ja_JP")
+
 # Google Play 고객센터 «Google Play에서 환불 요청하기» — 환불 안내의 1차 근거
 # (2026-10-13 확인: 구매 후 48시간이 지난 항목은 개발자에게 문의하라고 안내한다).
 # 우리 정책이 아니라 구글 정책이라 우리 말로 옮겨 적지 않고 링크로 넘긴다.
@@ -346,7 +356,21 @@ def esc(s):
 
 
 def page_name(slug, lang):
+    # 일본어 장이 없는 것은 영어 장으로 간다
+    if lang == "ja" and slug in JA_SLUGS:
+        return f"{slug}-ja.html"
     return f"{slug}.html" if lang == "ko" else f"{slug}-en.html"
+
+
+def variants(path):
+    """한 장의 언어별 파일 — 언어 단추 · hreflang · 사이트맵이 같이 쓴다."""
+    if path.startswith("index") or path == "./":
+        return {"ko": "./", "en": "index-en.html"}
+    base = re.sub(r"-(en|ja)\.html$", ".html", path)[:-5]
+    v = {"ko": base + ".html", "en": base + "-en.html"}
+    if base in JA_SLUGS:
+        v["ja"] = base + "-ja.html"
+    return v
 
 
 def other(lang):
@@ -473,7 +497,6 @@ def collage(cols=3):
 # ── 껍데기 ───────────────────────────────────────────────────────────────
 def head(lang, title, desc, path, alt_path, noindex=False, preload=None):
     """path / alt_path — 이 장과 짝 장의 파일 이름. hreflang 로 서로를 가리킨다."""
-    ko_path, en_path = (path, alt_path) if lang == "ko" else (alt_path, path)
     lines = ['<meta charset="utf-8">',
              '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
              f"<title>{esc(title)}</title>",
@@ -484,11 +507,11 @@ def head(lang, title, desc, path, alt_path, noindex=False, preload=None):
               '<meta name="color-scheme" content="dark">']
     if not noindex:
         lines.append(f'<link rel="canonical" href="{abs_url(path)}">')
+    hrefs = variants(path) if alt_path else {}
     if alt_path:
-        lines += [f'<link rel="alternate" hreflang="ko" href="{abs_url(ko_path)}">',
-                  f'<link rel="alternate" hreflang="en" href="{abs_url(en_path)}">',
-                  f'<link rel="alternate" hreflang="x-default" href="{abs_url(ko_path)}">']
-    locale, alt_locale = ("ko_KR", "en_US") if lang == "ko" else ("en_US", "ko_KR")
+        lines += [f'<link rel="alternate" hreflang="{l}" href="{abs_url(h)}">' for l, h in hrefs.items()]
+        lines.append(f'<link rel="alternate" hreflang="x-default" href="{abs_url(hrefs["ko"])}">')
+    alt_locales = [LOCALE[l] for l in (hrefs or {"ko": 1, "en": 1}) if l != lang]
     # og:image 하나를 모든 장이 같이 쓴다 — 카카오톡·메신저 미리보기용.
     lines += ['<meta property="og:type" content="website">',
               '<meta property="og:site_name" content="Sardina Studio">',
@@ -499,8 +522,8 @@ def head(lang, title, desc, path, alt_path, noindex=False, preload=None):
               '<meta property="og:image:width" content="1200">',
               '<meta property="og:image:height" content="630">',
               '<meta property="og:image:alt" content="Sardina Studio">',
-              f'<meta property="og:locale" content="{locale}">',
-              f'<meta property="og:locale:alternate" content="{alt_locale}">',
+              f'<meta property="og:locale" content="{LOCALE[lang]}">',
+              *[f'<meta property="og:locale:alternate" content="{l}">' for l in alt_locales],
               '<meta name="twitter:card" content="summary_large_image">',
               '<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">',
               '<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">']
@@ -517,17 +540,15 @@ def head(lang, title, desc, path, alt_path, noindex=False, preload=None):
     return "<head>\n" + "\n".join(lines) + "\n</head>"
 
 
-def lang_switch(lang, self_href, alt_href):
+def lang_switch(lang, hrefs):
     # 지금 장의 짝으로 바로 간다 — 홈으로 튕기면 방침을 읽던 사람이 길을 잃는다.
-    ko_href, en_href = (self_href, alt_href) if lang == "ko" else (alt_href, self_href)
-    cur_ko = ' aria-current="true"' if lang == "ko" else ""
-    cur_en = ' aria-current="true"' if lang == "en" else ""
-    return (f'<div class="lang" role="group" aria-label="{STR[lang]["lang_label"]}">'
-            f'<a href="{ko_href}" hreflang="ko" lang="ko"{cur_ko}>KO</a>'
-            f'<a href="{en_href}" hreflang="en" lang="en"{cur_en}>EN</a></div>')
+    cur = ' aria-current="true"'
+    links = "".join(f'<a href="{h}" hreflang="{l}" lang="{l}"{cur if l == lang else ""}>{l.upper()}</a>'
+                    for l, h in hrefs.items())
+    return f'<div class="lang" role="group" aria-label="{STR[lang]["lang_label"]}">{links}</div>'
 
 
-def header(lang, here, self_href, alt_href):
+def header(lang, here, hrefs):
     # 메뉴는 셋(게임 · 스튜디오 · 고객지원). 좁은 화면에서도 한 줄에 들어가므로 햄버거가 없다.
     # 첫 화면 위에서는 투명했다가, 내려가면 흰 단색 띠가 된다(site.js · style.css). 글자는 늘 진한 색이다.
     s = STR[lang]
@@ -544,12 +565,12 @@ def header(lang, here, self_href, alt_href):
       <a href="{index_href(lang)}#studio">{s['studio']}</a>
       <a href="{page_name('support', lang)}"{sup_cur}>{s['support']}</a>
     </nav>
-    {lang_switch(lang, self_href, alt_href)}
+    {lang_switch(lang, hrefs)}
   </div>
 </header>"""
 
 
-def footer(lang, self_href, alt_href):
+def footer(lang, hrefs):
     s = STR[lang]
     sns = "".join(f'<a href="{esc(u)}" rel="noopener">{esc(n)}</a>' for n, u in STUDIO["sns"])
     biz = [(ko if lang == "ko" else en, v) for ko, en, v in STUDIO["biz"] if v]
@@ -564,7 +585,7 @@ def footer(lang, self_href, alt_href):
   <div class="ft">
     <div class="ft-top">
       <a class="brand" href="{home_href(lang)}"><img src="assets/logo_ink.png" alt="" width="44" height="36" loading="lazy"><span>Sardina Studio</span></a>
-      {lang_switch(lang, self_href, alt_href)}
+      {lang_switch(lang, hrefs)}
     </div>
     <nav class="ft-links" aria-label="{s['foot_nav']}">
       <a href="{page_name('support', lang)}">{s['support']}</a>
@@ -581,12 +602,8 @@ def footer(lang, self_href, alt_href):
 def shell(lang, *, title, desc, path, alt, body, here=None, body_class="", noindex=False,
           preload=None):
     s = STR[lang]
-    if alt is None:
-        # 짝이 없는 장(404)은 언어 단추가 각 언어의 홈으로 간다
-        self_href, alt_href = home_href(lang), home_href(other(lang))
-    else:
-        self_href = home_href(lang) if path.startswith("index") else path
-        alt_href = home_href(other(lang)) if alt.startswith("index") else alt
+    # 짝이 없는 장(404)은 언어 단추가 각 언어의 홈으로 간다
+    hrefs = variants("index.html") if alt is None else variants(path)
     if 'id="main"' not in body:
         # 손글 본문(<main class="page">)은 건드리지 않으므로 건너뛰기 표적을 앞에 둔다
         body = '<div id="main" tabindex="-1"></div>\n' + body
@@ -597,11 +614,11 @@ def shell(lang, *, title, desc, path, alt, body, here=None, body_class="", noind
 <a class="skip" href="#main">{s['skip']}</a>
 {SPRITE}
 
-{header(lang, here, self_href, alt_href)}
+{header(lang, here, hrefs)}
 
 {body}
 
-{footer(lang, self_href, alt_href)}
+{footer(lang, hrefs)}
 </body>
 </html>
 """
@@ -1195,12 +1212,12 @@ def sitemap(pairs):
     # robots.txt 는 안 만든다 — 프로젝트 사이트라 /sardinastudio/robots.txt 는
     # 검색엔진이 안 읽는다(호스트 뿌리의 것만 읽는다). 사이트맵은 서치 콘솔에 직접 낸다.
     rows = []
-    for ko, en in pairs:
-        for p in (ko, en):
-            rows.append(f"""  <url><loc>{abs_url(p)}</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="{abs_url(ko)}"/>
-    <xhtml:link rel="alternate" hreflang="en" href="{abs_url(en)}"/>
-  </url>""")
+    for ko, _ in pairs:
+        v = variants(ko)
+        alts = "\n".join(f'    <xhtml:link rel="alternate" hreflang="{l}" href="{abs_url(h)}"/>'
+                         for l, h in v.items())
+        for p in v.values():
+            rows.append(f"""  <url><loc>{abs_url(p)}</loc>\n{alts}\n  </url>""")
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
             'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n")
@@ -1231,9 +1248,9 @@ if __name__ == "__main__":
     write("delete-account-en.html", delete_page("en"))
     # 개인정보처리방침 · 이용약관은 두 장을 먼저 다 읽고 나서 쓴다(읽는 파일이 곧 쓰는 파일이다)
     for slug in ("privacy", "terms"):
-        doc = {lang: legal_page(slug, lang) for lang in ("ko", "en")}
-        write(page_name(slug, "ko"), doc["ko"])
-        write(page_name(slug, "en"), doc["en"])
+        doc = {lang: legal_page(slug, lang) for lang in variants(slug + ".html")}
+        for lang, text in doc.items():
+            write(page_name(slug, lang), text)
     write("404.html", not_found_page())
     pairs += [("support.html", "support-en.html"),
               ("delete-account.html", "delete-account-en.html"),
