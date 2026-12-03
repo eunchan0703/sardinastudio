@@ -68,8 +68,8 @@
       Studio — what we handle, why, and how it is protected.
       <strong>What is handled differs from game to game.</strong></p>
     <ul class="meta">
-      <li><b>Effective</b> 30 November 2026</li>
-      <li><b>Revised</b> Simplified the countries where Nyangtori information is transferred and stored to “countries where Google has data centers”; added deletion of guest accounts after one year without access (previous version effective 17 November 2026)</li>
+      <li><b>Effective</b> 4 December 2026</li>
+      <li><b>Revised</b> Added rewarded advertising (Google AdMob, Unity Ads) and in-app purchases (Google Play) to the Nyangtori section; added the advertising identifier to usage statistics (previous version effective 30 November 2026)</li>
     </ul>
   </div>
 
@@ -241,23 +241,34 @@
           </tr>
           <tr>
             <td data-label="Item">Usage statistics <small>(Firebase Analytics)</small></td>
-            <td data-label="Details">In-game activity (screens viewed, progress steps, currency earned and spent, error types), app installation identifier, device model, OS and app version, approximate location such as country, account identifier</td>
-            <td data-label="Purpose">Improving the service — seeing where players struggle and what to fix</td>
+            <td data-label="Details">In-game activity (screens viewed, progress steps, currency earned and spent, error types), app installation identifier, advertising identifier (Android advertising ID), device model, OS and app version, approximate location such as country, account identifier</td>
+            <td data-label="Purpose">Improving the service — seeing where players struggle and what to fix; measuring the performance of an ad when you installed the game from it</td>
           </tr>
           <tr>
             <td data-label="Item">Crash reports <small>(Firebase Crashlytics)</small></td>
             <td data-label="Details">Technical records when the game stops or hits an error (where it happened, recent actions), device model, OS and app version, installation identifier, account identifier</td>
             <td data-label="Purpose">Finding and fixing crashes and errors</td>
           </tr>
+          <tr>
+            <td data-label="Item">Purchase records <small>(Google Play billing)</small></td>
+            <td data-label="Details">Product purchased, time of purchase, order status, currency and amount paid, and the purchase confirmation value issued by Google Play (purchase token). We do not receive payment-method details such as card numbers, or the buyer's address</td>
+            <td data-label="Purpose">Verifying the payment and delivering the product, handling refunds, preventing the same payment from being delivered twice</td>
+          </tr>
+          <tr>
+            <td data-label="Item">Advertising <small>(Google AdMob, Unity Ads)</small></td>
+            <td data-label="Details">Advertising identifier (Android advertising ID), IP address, device information and ad interaction records collected by the ad providers — as described in section 1, “c. Information collected by advertising SDKs”</td>
+            <td data-label="Purpose">Serving and measuring ads, granting the reward for watching an ad</td>
+          </tr>
         </tbody>
       </table>
     </div>
-    <p class="tablenote">* Nyangtori currently <strong>uses no advertising or payment tools.</strong> If we add any,
-      we will update this policy first. Before you sign in (first launch) game progress stays on the device; it is uploaded after you
+    <p class="tablenote">* Nyangtori uses <strong>rewarded ads and in-app purchases.</strong> Ads are shown only when you
+      choose to watch one for a reward. Before you sign in (first launch) game progress stays on the device; it is uploaded after you
       start as a guest or sign in with Google. Usage statistics and crash reports never include your name, email, nickname, contact details or precise location.</p>
     <h3>Automatic collection</h3>
     <p>Usage statistics and crash reports are sent automatically by the Firebase tools built into the game, which create an installation identifier on the device.
-      We do not use the advertising identifier (Android advertising ID). To refuse, contact us at the address below or stop using the game —
+      Usage statistics also include the advertising identifier (Android advertising ID); when you installed the game from an ad, it is used to
+      link that ad to your use of the game and measure the ad's performance. You can delete or reset the advertising identifier on your device under Settings &gt; Privacy &gt; Ads. To refuse, contact us at the address below or stop using the game —
       we will update this policy when we add an in-game switch to turn this off.</p>
 
     <h3>Overseas transfer</h3>
