@@ -128,4 +128,16 @@
     }, { rootMargin: '-20% 0px -70% 0px' });
     Object.keys(links).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
   }
+
+  // ⑤ 언어 고르기 — 바깥을 누르거나 Esc 를 누르면 목록을 닫는다(<details> 는 스스로 안 닫힌다)
+  var picks = document.querySelectorAll('details.lang-pick');
+  if (picks.length) {
+    document.addEventListener('click', function (e) {
+      picks.forEach(function (d) { if (d.open && !d.contains(e.target)) d.open = false; });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      picks.forEach(function (d) { if (d.open) { d.open = false; d.querySelector('summary').focus(); } });
+    });
+  }
 })();

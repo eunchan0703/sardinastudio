@@ -108,20 +108,44 @@ p { margin: 0 0 14px; }
 .nav a { color: var(--ink-2); text-decoration: none; font-size: 15.5px; font-weight: 600; }
 .nav a:hover, .nav a[aria-current], .nav a.is-here { color: var(--ink); }
 .nav a[aria-current], .nav a.is-here { text-decoration: underline; text-underline-offset: 8px; text-decoration-thickness: 2px; }
-.lang { display: inline-flex; gap: 2px; font-size: 13px; font-weight: 700; }
-.lang a { padding: 4px 6px; color: var(--ink-3); text-decoration: none; letter-spacing: .04em; }
-.lang a:hover, .lang a[aria-current] { color: var(--ink); }
+/* 언어 고르기 — 단추 하나 + 펼침 목록(<details>). 바닥글은 위로 연다(data-up) */
+.lang-pick { position: relative; font-size: 13.5px; font-weight: 700; }
+.lang-pick > summary {
+  list-style: none; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px;
+  border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.7);
+  color: var(--ink-2); cursor: pointer; user-select: none; white-space: nowrap;
+}
+.lang-pick > summary::-webkit-details-marker { display: none; }
+.lang-pick > summary:hover, .lang-pick[open] > summary { color: var(--ink); border-color: var(--ink-3); }
+.lang-pick .lp-code { display: none; letter-spacing: .04em; }
+.lang-pick .lp-caret { transition: transform .15s ease; }
+.lang-pick[open] .lp-caret { transform: rotate(180deg); }
+.lang {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 60; min-width: 150px;
+  display: flex; flex-direction: column; padding: 6px;
+  background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--lift);
+}
+.lang-pick[data-up] .lang { top: auto; bottom: calc(100% + 6px); }
+.lang a {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 9px 12px; border-radius: 8px; color: var(--ink-2); text-decoration: none; font-size: 14px;
+}
+.lang a:hover { background: #f3f4f7; color: var(--ink); }
+.lang a[aria-current] { color: var(--ink); }
+.lang a[aria-current]::after { content: "✓"; font-size: 13px; }
 /* 좁은 화면 — 로고 옆 글자만 숨긴다(읽기 프로그램에는 남긴다). 메뉴 셋은 그대로 한 줄 */
 /* 홈 배너(브랜드색 판) 위 머리띠 — 회색 글자는 판 위에서 대비가 4.5:1 아래로 떨어진다(b 판 #aba1ff 위 3.9:1).
    판 위에서는 메뉴를 잉크색(8:1 이상), 언어 단추를 진한 회색(4.7:1 이상)으로 */
 .p-home .site-header:not(.is-solid) .nav a { color: var(--ink); }
-.p-home .site-header:not(.is-solid) .lang a { color: #2b2e3a; }
+.p-home .site-header:not(.is-solid) .lang-pick > summary { color: #2b2e3a; border-color: rgba(43,46,58,.35); background: rgba(255,255,255,.45); }
 /* JS 가 없으면 is-solid 가 붙지 않는다 — 내려가도 투명한 띠가 글 위에 겹치지 않게 처음부터 흰 띠로 */
 .no-js .has-hero .site-header { background: rgba(255,255,255,.96); border-color: var(--line); }
 @media (max-width: 519px) {
   .bar { gap: 14px; }
   .nav { gap: 14px; }
   .nav a { font-size: 14.5px; }
+  .lang-pick .lp-full { display: none; }
+  .lang-pick .lp-code { display: inline; }
   .brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 

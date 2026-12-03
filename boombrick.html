@@ -27,9 +27,9 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" integrity="sha384-uR1wgObmx89ZQ4VVXHdzjbDJZ1PvBK01K+E3GebmaBKdZ87qRJvBWPoPbzWeEd5T" crossorigin>
-<link rel="stylesheet" href="style.css?v=d4714645">
+<link rel="stylesheet" href="style.css?v=839d2089">
 <script>document.documentElement.className='js'</script>
-<script src="site.js?v=dadb4688" defer></script>
+<script src="site.js?v=080f7767" defer></script>
 </head>
 <body class="p-game has-hero">
 <a class="skip" href="#main">본문 바로가기</a>
@@ -38,6 +38,8 @@
     <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></g></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v9.5a1 1 0 0 0 1 1h3.5"/></g></symbol>
   </defs>
 </svg>
@@ -53,7 +55,7 @@
       <a href="index.html#studio">스튜디오</a>
       <a href="support.html">고객지원</a>
     </nav>
-    <div class="lang" role="group" aria-label="언어 선택"><a href="boombrick.html" hreflang="ko" lang="ko" aria-current="true">KO</a><a href="boombrick-en.html" hreflang="en" lang="en">EN</a></div>
+    <details class="lang-pick"><summary aria-label="언어 선택: 한국어"><svg class="i" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg><span class="lp-full">한국어</span><span class="lp-code">KO</span><svg class="i lp-caret" width="14" height="14" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></summary><div class="lang" role="group" aria-label="언어 선택"><a href="boombrick.html" hreflang="ko" lang="ko" aria-current="true">한국어</a><a href="boombrick-en.html" hreflang="en" lang="en">English</a></div></details>
   </div>
 </header>
 
@@ -132,7 +134,7 @@
   <div class="ft">
     <div class="ft-top">
       <a class="brand" href="./"><img src="assets/logo_ink.png" alt="" width="44" height="36" loading="lazy"><span>Sardina Studio</span></a>
-      <div class="lang" role="group" aria-label="언어 선택"><a href="boombrick.html" hreflang="ko" lang="ko" aria-current="true">KO</a><a href="boombrick-en.html" hreflang="en" lang="en">EN</a></div>
+      <details class="lang-pick" data-up><summary aria-label="언어 선택: 한국어"><svg class="i" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg><span class="lp-full">한국어</span><span class="lp-code">KO</span><svg class="i lp-caret" width="14" height="14" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></summary><div class="lang" role="group" aria-label="언어 선택"><a href="boombrick.html" hreflang="ko" lang="ko" aria-current="true">한국어</a><a href="boombrick-en.html" hreflang="en" lang="en">English</a></div></details>
     </div>
     <nav class="ft-links" aria-label="바닥글 메뉴">
       <a href="support.html">고객지원</a>

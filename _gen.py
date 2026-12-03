@@ -342,6 +342,7 @@ STR["ja"] = dict(STR["en"],
     foot_nav="フッターメニュー")
 JA_SLUGS = ("privacy", "terms")
 LOCALE = dict(ko="ko_KR", en="en_US", ja="ja_JP")
+LANG_NAME = dict(ko="한국어", en="English", ja="日本語")
 
 # Google Play 고객센터 «Google Play에서 환불 요청하기» — 환불 안내의 1차 근거
 # (2026-10-13 확인: 구매 후 48시간이 지난 항목은 개발자에게 문의하라고 안내한다).
@@ -409,12 +410,14 @@ def icon(name, size=20, cls="i"):
             f'focusable="false"><use href="#i-{name}"/></svg>')
 
 
-# 아이콘은 꼭 필요한 것만 — 화살표 둘, 바깥 링크, 복사.
+# 아이콘은 꼭 필요한 것만 — 화살표 둘, 바깥 링크, 복사, 언어 고르기(지구 · 아래 꺾쇠).
 SPRITE = """<svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></g></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v9.5a1 1 0 0 0 1 1h3.5"/></g></symbol>
   </defs>
 </svg>"""
@@ -540,12 +543,20 @@ def head(lang, title, desc, path, alt_path, noindex=False, preload=None):
     return "<head>\n" + "\n".join(lines) + "\n</head>"
 
 
-def lang_switch(lang, hrefs):
-    # 지금 장의 짝으로 바로 간다 — 홈으로 튕기면 방침을 읽던 사람이 길을 잃는다.
+def lang_switch(lang, hrefs, up=False):
+    # 단추 하나(지금 언어)를 누르면 언어 목록이 열린다 — <details> 라 JS 없이도 열리고 닫힌다.
+    # 목록은 지금 장의 짝으로 바로 간다 — 홈으로 튕기면 방침을 읽던 사람이 길을 잃는다.
+    # up — 바닥글은 아래 공간이 없어 위로 연다.
     cur = ' aria-current="true"'
-    links = "".join(f'<a href="{h}" hreflang="{l}" lang="{l}"{cur if l == lang else ""}>{l.upper()}</a>'
+    links = "".join(f'<a href="{h}" hreflang="{l}" lang="{l}"{cur if l == lang else ""}>{LANG_NAME[l]}</a>'
                     for l, h in hrefs.items())
-    return f'<div class="lang" role="group" aria-label="{STR[lang]["lang_label"]}">{links}</div>'
+    label = STR[lang]["lang_label"]
+    up_attr = " data-up" if up else ""
+    return (f'<details class="lang-pick"{up_attr}>'
+            f'<summary aria-label="{label}: {LANG_NAME[lang]}">{icon("globe", 16)}'
+            f'<span class="lp-full">{LANG_NAME[lang]}</span><span class="lp-code">{lang.upper()}</span>'
+            f'{icon("down", 14, "i lp-caret")}</summary>'
+            f'<div class="lang" role="group" aria-label="{label}">{links}</div></details>')
 
 
 def header(lang, here, hrefs):
@@ -585,7 +596,7 @@ def footer(lang, hrefs):
   <div class="ft">
     <div class="ft-top">
       <a class="brand" href="{home_href(lang)}"><img src="assets/logo_ink.png" alt="" width="44" height="36" loading="lazy"><span>Sardina Studio</span></a>
-      {lang_switch(lang, hrefs)}
+      {lang_switch(lang, hrefs, up=True)}
     </div>
     <nav class="ft-links" aria-label="{s['foot_nav']}">
       <a href="{page_name('support', lang)}">{s['support']}</a>
