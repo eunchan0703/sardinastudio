@@ -466,9 +466,9 @@ def showcase(g, lang, where):
     """where — "hero"(게임 쪽 첫 화면 오른쪽) | "card"(GAMES 카드의 옅은 판 안)."""
     t = g[lang]
     load = "" if where == "hero" else ' loading="lazy"'
-    if g.get("cover"):
-        return (f'<div class="game-cover"><img src="assets/{g["slug"]}/{g["cover"]}" '
-                f'alt="{esc(t["cover_alt"])}" width="448" height="512"{load}></div>')
+    if t.get("cover"):
+        return (f'<div class="game-cover"><img src="assets/{g["slug"]}/{t["cover"]}" '
+                f'alt="{esc(t["cover_alt"])}" width="1024" height="500"{load}></div>')
     shots = featured(g)
     n = len(shots)
     if shots and g["shot_wide"]:
@@ -795,17 +795,16 @@ def shot_img(g, u, i, n, lang):
 
 
 def game_features(g, lang):
-    if not g.get("features"):
+    features = g[lang].get("features", [])
+    if not features:
         return ""
     cards = []
-    for feature in g["features"]:
-        cards.append(f"""<figure>
-        <div class="screen"><img src="assets/{g['slug']}/{feature['image']}" alt="{esc(feature['alt_' + lang])}"
-          width="{feature['width']}" height="{feature['height']}" loading="lazy" decoding="async"></div>
-        <figcaption>{esc(feature[lang])}</figcaption>
-      </figure>""")
+    for feature in features:
+        url = f"assets/{g['slug']}/{feature['image']}"
+        cards.append(f"""<figure><a href="{url}"><img src="{url}" alt="{esc(feature['alt'])}"
+          width="1280" height="720" loading="lazy" decoding="async"></a></figure>""")
     return f"""<section class="section-sm" aria-labelledby="features-h">
-  <div class="container narrow">
+  <div class="container">
     <h2 class="sub-title" id="features-h">{esc(g[lang]['features_title'])}</h2>
     <div class="game-features">{''.join(cards)}</div>
   </div>

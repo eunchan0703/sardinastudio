@@ -18,7 +18,7 @@
 
 ## 냥토리 소개 공개
 
-Google Play에서 설치가 열리면 `_games/nyangtori/game.json`의 `published`를 `true`로 바꾼다.
+사용자가 홈페이지 공개를 지시하면 `_games/nyangtori/game.json`의 `published`를 `true`로 바꾼다.
 홈페이지 저장소에서 `python3 -B _gen.py && python3 -B _check.py`를 실행하고 설정과 생성 결과를 함께 `main`에 올린다.
 홈 첫 카드, 한·영 소개, 고객지원의 게임 선택, 사이트맵이 함께 열린다. 다시 숨길 때는 같은 절차로 `false`를 적용한다.
 
