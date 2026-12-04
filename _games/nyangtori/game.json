@@ -1,0 +1,36 @@
+{
+  "published": false,
+  "slug": "nyangtori",
+  "accent": "#8761c8",
+  "icon": "nyangtori/icon.webp",
+  "cover": "tori.webp",
+  "stylesheet": "feature.css",
+  "store": "https://play.google.com/store/apps/details?id=com.sardinastudio.nyangtori",
+  "platforms": ["Android"],
+  "shots": [],
+  "shot_wide": false,
+  "features": [
+    {"image": "cylinder.webp", "width": 396, "height": 880,
+     "alt_ko": "토리의 전투 화면 아래에 열린 실린더와 탄 목록", "ko": "여섯 칸의 실린더를 장전하고", "alt_en": "The cylinder and ammunition list below Tori’s battle", "en": "Load the six chambers"},
+    {"image": "companions.webp", "width": 417, "height": 880,
+     "alt_ko": "동료 탭에 모인 캐릭터 카드", "ko": "함께 싸울 동료를 고르고", "alt_en": "Character cards in the companion selection screen", "en": "Choose your companions"},
+    {"image": "seal.webp", "width": 396, "height": 880,
+     "alt_ko": "푸른 봉인석 주위에서 싸우는 토리 일행", "ko": "파티와 함께 봉인석에 도전!", "alt_en": "Tori’s party fighting around a blue seal stone", "en": "Take on the seal stone together"}
+  ],
+  "ko": {
+    "name": "냥토리 키우기",
+    "tagline": "귀여운 얼굴로, 퇴마는 화끈하게.",
+    "blurb": "달빛 아래 유령들이 몰려오면 고양이 퇴마사 토리가 리볼버를 꺼냅니다. 여섯 칸의 실린더를 장전하고, 달빛 늑대와 박쥐 술사를 동료로 맞아 던전에 도전하세요. 잠시 자리를 비운 사이에도 토리의 성장은 계속됩니다.",
+    "facts": ["고양이 퇴마 방치형 RPG", "실린더 장전", "동료 수집", "던전 전투"],
+    "cover_alt": "보랏빛 작업실에서 리볼버와 푸른 혼불을 든 토리",
+    "features_title": "토리는 이렇게 싸워요"
+  },
+  "en": {
+    "name": "Nyangtori: Idle",
+    "tagline": "Cute face. Ghosts beware.",
+    "blurb": "When ghosts gather under the moon, Tori the cat exorcist reaches for a revolver. Load all six chambers, recruit a moonlit wolf and a bat mage, and head into the dungeons together. Tori keeps growing while you’re away.",
+    "facts": ["Idle RPG", "Six-shooter combat", "Collectible companions", "Dungeon battles"],
+    "cover_alt": "Tori holding a revolver and a blue spirit flame in a violet workshop",
+    "features_title": "How Tori fights"
+  }
+}

@@ -20,6 +20,8 @@
 # 근거와 참고 사이트는 _REDESIGN_NOTES.md.
 
 import datetime, hashlib, html, io, json, os, re
+from pathlib import Path
+import shutil
 from urllib.parse import quote
 
 OUT = os.path.dirname(os.path.abspath(__file__))
@@ -246,6 +248,28 @@ GAMES = [
     ),
 ]
 
+# _games 원본은 GitHub Pages 대상 밖에 두고, 공개할 때만 페이지와 그림을 찍는다.
+GAME_PACKS = [json.loads(p.read_text(encoding="utf-8"))
+              for p in sorted((Path(OUT) / "_games").glob("*/game.json"))]
+GAMES = [g for g in GAME_PACKS if g["published"]] + GAMES
+
+
+def sync_game_pack(g):
+    slug = g["slug"]
+    source = Path(OUT) / "_games" / slug / "media"
+    target = Path(OUT) / "assets" / slug
+    if g["published"]:
+        shutil.copytree(source, target, dirs_exist_ok=True)
+        return
+    for lang in ("ko", "en"):
+        (Path(OUT) / page_name(slug, lang)).unlink(missing_ok=True)
+    if target.is_dir():
+        for item in source.iterdir():
+            (target / item.name).unlink(missing_ok=True)
+        if not any(target.iterdir()):
+            target.rmdir()
+
+
 # ── 문구 표 ─────────────────────────────────────────────────────────────
 # topics — 메일 틀. 게임 쪽 «버그 신고» 링크와 고객지원의 메일 쓰기가 같은 틀을 쓴다
 #   (JS 에도 이 표를 JSON 으로 넘긴다 — 두 벌로 적으면 어긋난다). {game} 에 게임 이름.
@@ -442,6 +466,9 @@ def showcase(g, lang, where):
     """where — "hero"(게임 쪽 첫 화면 오른쪽) | "card"(GAMES 카드의 옅은 판 안)."""
     t = g[lang]
     load = "" if where == "hero" else ' loading="lazy"'
+    if g.get("cover"):
+        return (f'<div class="game-cover"><img src="assets/{g["slug"]}/{g["cover"]}" '
+                f'alt="{esc(t["cover_alt"])}" width="448" height="512"{load}></div>')
     shots = featured(g)
     n = len(shots)
     if shots and g["shot_wide"]:
@@ -540,6 +567,10 @@ def head(lang, title, desc, path, alt_path, noindex=False, preload=None):
     lines += [f'<link rel="stylesheet" href="style.css?v={CSS_V}">',
               "<script>document.documentElement.className='js'</script>",
               f'<script src="site.js?v={JS_V}" defer></script>']
+    for g in GAMES:
+        if g.get("stylesheet") and path in (index_href(lang), page_name(g["slug"], lang)):
+            css = f'assets/{g["slug"]}/{g["stylesheet"]}'
+            lines.append(f'<link rel="stylesheet" href="{css}?v={_hash(css)}">')
     return "<head>\n" + "\n".join(lines) + "\n</head>"
 
 
@@ -763,6 +794,25 @@ def shot_img(g, u, i, n, lang):
             f'alt="{esc(alt)}" width="{w}" height="{h}" loading="lazy" decoding="async">')
 
 
+def game_features(g, lang):
+    if not g.get("features"):
+        return ""
+    cards = []
+    for feature in g["features"]:
+        cards.append(f"""<figure>
+        <div class="screen"><img src="assets/{g['slug']}/{feature['image']}" alt="{esc(feature['alt_' + lang])}"
+          width="{feature['width']}" height="{feature['height']}" loading="lazy" decoding="async"></div>
+        <figcaption>{esc(feature[lang])}</figcaption>
+      </figure>""")
+    return f"""<section class="section-sm" aria-labelledby="features-h">
+  <div class="container narrow">
+    <h2 class="sub-title" id="features-h">{esc(g[lang]['features_title'])}</h2>
+    <div class="game-features">{''.join(cards)}</div>
+  </div>
+</section>
+"""
+
+
 def game_page(g, lang):
     s = STR[lang]
     t = g[lang]
@@ -823,7 +873,7 @@ def game_page(g, lang):
     <p class="g-blurb">{esc(t['blurb'])}</p>
   </div>
 </section>
-{strip}
+{strip}{game_features(g, lang)}
 <section class="section-sm">
   <div class="container narrow">
     <h2 class="sub-title">{s['info']}</h2>
@@ -1245,6 +1295,8 @@ if __name__ == "__main__":
     for g in GAMES:
         if g.get("hero") and g["hero"] not in g["shots"]:
             raise SystemExit(f"{g['slug']} 의 hero 칸이 그 게임의 shots 에 없는 주소다: {g['hero']}")
+    for g in GAME_PACKS:
+        sync_game_pack(g)
     print("찍는다:")
     pairs = [("index.html", "index-en.html")]
     write("index.html", index_page("ko"))

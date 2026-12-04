@@ -1,0 +1,38 @@
+.game-cover {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--r);
+  background: #251a43 url("workshop.webp") center / cover no-repeat;
+}
+.game-cover img {
+  position: absolute;
+  left: 8%;
+  bottom: 0;
+  height: 94%;
+  width: auto;
+}
+.g-card-art .game-cover { width: 100%; height: 100%; }
+.game-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 24px;
+}
+.game-features figure { margin: 0; }
+.game-features .screen {
+  display: grid;
+  place-items: center;
+  padding: 20px 12px;
+  background: #f2eff8;
+  border-radius: var(--r);
+}
+.game-features img {
+  display: block;
+  height: clamp(250px, 30vw, 340px);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+}
+.game-features figcaption { margin: 12px 0 0; font-weight: 600; }

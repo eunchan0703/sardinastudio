@@ -13,6 +13,8 @@
 
 import io, os, subprocess, sys
 from html.parser import HTMLParser
+from pathlib import Path
+from _gen import GAME_PACKS, page_name, variants
 from urllib.parse import urlsplit, unquote
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -115,12 +117,26 @@ for name, p in parsed.items():
             if frag not in parsed[target].ids:
                 problems.append(f"{name}: {url} → {target} 에 #{frag} 이 없다")
 
+# 숨김으로 되돌렸을 때 옛 상세 주소와 그림이 남는 경우도 잡는다.
+hidden_pages = set()
+for g in GAME_PACKS:
+    detail = {page_name(g["slug"], lang) for lang in ("ko", "en")}
+    if not g["published"]:
+        hidden_pages.update(detail)
+    for name in detail:
+        if (name in pages) != g["published"]:
+            problems.append(f"{name}: 공개 설정과 상세 페이지가 다르다")
+        if (SITE + name in (Path(ROOT) / "sitemap.xml").read_text()) != g["published"]:
+            problems.append(f"{name}: 공개 설정과 사이트맵이 다르다")
+    if (Path(ROOT) / "assets" / g["slug"]).exists() != g["published"]:
+        problems.append(f"{g['slug']}: 공개 설정과 그림 폴더가 다르다")
+
 # ② 옛 주소
 try:
     old = subprocess.run(["git", "-C", ROOT, "ls-tree", "--name-only", "main"],
                          capture_output=True, text=True, check=True).stdout.split()
     for f in old:
-        if f.endswith(".html") and f not in pages:
+        if f.endswith(".html") and f not in pages and f not in hidden_pages:
             problems.append(f"옛 주소가 사라졌다: {f}")
     old_html = [f for f in old if f.endswith(".html")]
 except Exception as e:
@@ -129,8 +145,6 @@ except Exception as e:
 
 # ③ 언어 단추 — X.html ↔ X-en.html (↔ X-ja.html 이 있는 장만), 홈은 ./ ↔ index-en.html
 #   기대값은 생성기의 variants 를 그대로 쓴다 — 규칙을 두 벌로 적으면 어긋난다
-sys.path.insert(0, ROOT)
-from _gen import variants
 
 norm = lambda h: "index.html" if h in ("./", "") else h
 for name, p in parsed.items():
