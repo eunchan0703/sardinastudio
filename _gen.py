@@ -85,6 +85,12 @@ STUDIO = dict(
         about=("Sardina Studio is a mobile game studio. From games made for cats to word "
                "puzzles and retro arcade — our games are on Google Play for Android."),
     ),
+    ja=dict(
+        slogan_line="私たちは「遊び」をつくります",
+        about=("Sardina Studio はモバイルゲームをつくるスタジオです。ネコのためのゲームから"
+               "ワードパズル、レトロなアーケードまで — いまは Android 向けのゲームを "
+               "Google Play で配信しています。"),
+    ),
     # TODO(사장님): SNS 가 생기면 (이름, 주소) 로 넣는다. 예: ("YouTube", "https://…")
     sns=[],
     # TODO(사장님): 사업자 정보. (한국어 이름, 영어 이름, 값) — 값이 None 인 줄은 안 나온다.
@@ -248,6 +254,53 @@ GAMES = [
     ),
 ]
 
+# 일본어 칸 — 위 표의 게임마다 한 줄. 이 다섯은 스토어에 일본어 등록정보가 없어 이름은 영어 이름 그대로 쓴다.
+GAMES_JA = dict(
+    catbat=dict(
+        name="Cat Bat",
+        tagline="ねえ飼い主、ぼくもゲームしたい。",
+        blurb="かわいいうちのネコにも趣味をひとつ。画面を逃げ回るおもちゃを前足でパシッと"
+              "つかまえるうちに、楽しさと元気がついてきて、おまけに反射神経まで鍛えられます。"
+              "最高の飼い主になってあげてください。",
+        facts=["カジュアル", "ネコ専用", "全年齢"],
+    ),
+    catbat2=dict(
+        name="Cat Bat 2",
+        tagline="ねえ飼い主、ぼくもゲームしたい — 今度は3Dで。",
+        blurb="うちのネコの趣味が立体になりました。中身がまるごと3Dなので、おもちゃが"
+              "近づいては離れ、横へすり抜けていきます。前足で距離まで測らないといけないから、"
+              "もっと長く、もっと夢中で遊べます。最高の飼い主になってあげてください。",
+        facts=["3D", "カジュアル", "ネコ専用"],
+    ),
+    wordria=dict(
+        name="WORDRIA",
+        tagline="なぞって単語をつくり、マスを埋めよう。",
+        blurb="楽しく手軽に頭の体操。アルファベットをスワイプして英単語をつくると、"
+              "空いたマスが埋まっていきます。たくさんのステージにスペシャルステージ、"
+              "いろいろなボーナスまですべて無料 — インターネットがない場所でもそのまま遊べます。",
+        facts=["ワードパズル", "オフラインプレイ", "無料"],
+    ),
+    boombrick=dict(
+        name="BoomBrick",
+        tagline="宇宙へ飛び出したウサギ「ゲト」と一緒にブロックを壊そう。",
+        blurb="ゲトと一緒に宇宙に浮かぶブロックを壊そう！レトロなドット絵と爽快な手ごたえ。"
+              "ハイスコアを出して1位を目指そう。通勤・通学のちょっとした時間にぴったりです。",
+        facts=["アーケード", "ブロック崩し", "レトロドット"],
+    ),
+    spacesmasher=dict(
+        name="Space Smasher",
+        tagline="左右にタップして惑星を壊すカジュアルアーケード。",
+        blurb="左右を交互にタップして、降ってくる岩をよけながら惑星を壊します。"
+              "1対1の対戦では、ほかのプレイヤーと同じ盤面を同時に走ることもできます。",
+        facts=["カジュアルアーケード", "1対1対戦"],
+    ),
+)
+for _g in GAMES:
+    _g["ja"] = GAMES_JA[_g["slug"]]
+
+# 찍는 언어 — 한 줄 늘리면 장 · 언어 단추 · hreflang · 사이트맵이 같이 는다(STR · STUDIO · 게임 표에 그 언어 칸이 있어야 한다).
+LANGS = ("ko", "en", "ja")
+
 # _games 원본은 GitHub Pages 대상 밖에 두고, 공개할 때만 페이지와 그림을 찍는다.
 GAME_PACKS = [json.loads(p.read_text(encoding="utf-8"))
               for p in sorted((Path(OUT) / "_games").glob("*/game.json"))]
@@ -261,7 +314,7 @@ def sync_game_pack(g):
     if g["published"]:
         shutil.copytree(source, target, dirs_exist_ok=True)
         return
-    for lang in ("ko", "en"):
+    for lang in LANGS:
         (Path(OUT) / page_name(slug, lang)).unlink(missing_ok=True)
     if target.is_dir():
         for item in source.iterdir():
@@ -357,14 +410,46 @@ STR = dict(
     ),
 )
 
-# 일본어 — 법적 고지(방침 · 약관)만 있다. 다른 장의 링크는 영어 장으로 간다(page_name).
-# 껍데기(머리 · 바닥 · 언어 단추)가 쓰는 칸만 옮기고 나머지는 영어 칸을 그대로 둔다.
-STR["ja"] = dict(STR["en"],
+STR["ja"] = dict(
     lang="ja", skip="本文へ移動", nav_label="メインメニュー", lang_label="言語",
     home="ホーム", games="ゲーム", studio="スタジオ", support="サポート",
     privacy="プライバシーポリシー", terms="利用規約", delete="アカウント削除", faq="よくある質問",
-    foot_nav="フッターメニュー")
-JA_SLUGS = ("privacy", "terms")
+    foot_nav="フッターメニュー",
+    store="Google Play", store_long="Google Play でダウンロード",
+    see_games="ゲームを見る",
+    games_sub="Google Play で遊べるゲーム",
+    about_h="ABOUT US", contact_btn="お問い合わせ",
+    shots="スクリーンショット", prev="前のスクリーンショット", next="次のスクリーンショット",
+    shot_alt="{name} スクリーンショット {i}/{n}", about_game="ゲーム紹介", info="情報",
+    i_dev="開発", i_platform="プラットフォーム", i_features="特徴", i_download="ダウンロード",
+    i_privacy="個人情報",
+    help="お困りですか？", h_bug="不具合の報告", h_other="メールで問い合わせ",
+    more_games="ほかのゲーム",
+    s_title="サポート", s_h1="どのようなご用件でしょうか？",
+    s_lede="まずは「よくある質問」をご確認ください。解決しない場合はメールでお知らせください。",
+    c_h="メールでのお問い合わせ",
+    c_p="ゲームとお問い合わせの種類を選ぶと、件名と必要な項目が入ったメール作成画面が開きます。",
+    c_game="ゲーム", c_none="選択しない", c_topic="お問い合わせの種類", c_btn="メールを書く",
+    c_subject="件名", c_copy="アドレスをコピー", c_copied="アドレスをコピーしました。",
+    c_copy_fail="コピーできませんでした。アドレスを直接選択してください。",
+    c_note="パソコンでは Gmail が、スマートフォンではメールアプリが開きます。何も開かない場合は、上のアドレス宛てに直接お送りください。",
+    nf_title="ページが見つかりません", nf_p="アドレスが変わったか、ページが存在しません。",
+    topics=dict(
+        bug=("不具合の報告",
+             "ゲーム: {game}\n端末の機種名: \nAndroid のバージョン: \nアプリのバージョン: \n"
+             "いつ、何をしているときに起きたか: \n\n(スクリーンショットや画面録画があると助かります。)"),
+        payment=("お支払い・返金",
+                 "ゲーム: {game}\nGoogle Play の注文番号: \n購入した日時: \n"
+                 "購入したアイテム: \n内容: "),
+        restore=("データの復旧",
+                 "ゲーム: {game}\n端末の機種名: \nGoogle アカウントの連携(あり/なし): \n"
+                 "状況: "),
+        delete=("アカウント削除の依頼",
+                "ゲーム: {game}\nログインに使った Google アカウント: \n\n"
+                "(ご本人確認のため、その Google アカウントからお送りください。)"),
+        other=("その他のお問い合わせ", "ゲーム: {game}\n内容: "),
+    ),
+)
 LOCALE = dict(ko="ko_KR", en="en_US", ja="ja_JP")
 LANG_NAME = dict(ko="한국어", en="English", ja="日本語")
 
@@ -372,7 +457,8 @@ LANG_NAME = dict(ko="한국어", en="English", ja="日本語")
 # (2026-10-13 확인: 구매 후 48시간이 지난 항목은 개발자에게 문의하라고 안내한다).
 # 우리 정책이 아니라 구글 정책이라 우리 말로 옮겨 적지 않고 링크로 넘긴다.
 REFUND_URL = dict(ko="https://support.google.com/googleplay/answer/15574897?hl=ko",
-                  en="https://support.google.com/googleplay/answer/15574897?hl=en")
+                  en="https://support.google.com/googleplay/answer/15574897?hl=en",
+                  ja="https://support.google.com/googleplay/answer/15574897?hl=ja")
 
 
 # ── 도움 함수 ───────────────────────────────────────────────────────────
@@ -381,21 +467,15 @@ def esc(s):
 
 
 def page_name(slug, lang):
-    # 일본어 장이 없는 것은 영어 장으로 간다
-    if lang == "ja" and slug in JA_SLUGS:
-        return f"{slug}-ja.html"
-    return f"{slug}.html" if lang == "ko" else f"{slug}-en.html"
+    return f"{slug}.html" if lang == "ko" else f"{slug}-{lang}.html"
 
 
 def variants(path):
     """한 장의 언어별 파일 — 언어 단추 · hreflang · 사이트맵이 같이 쓴다."""
     if path.startswith("index") or path == "./":
-        return {"ko": "./", "en": "index-en.html"}
+        return {l: home_href(l) for l in LANGS}
     base = re.sub(r"-(en|ja)\.html$", ".html", path)[:-5]
-    v = {"ko": base + ".html", "en": base + "-en.html"}
-    if base in JA_SLUGS:
-        v["ja"] = base + "-ja.html"
-    return v
+    return {l: page_name(base, l) for l in LANGS}
 
 
 def other(lang):
@@ -404,11 +484,11 @@ def other(lang):
 
 def home_href(lang):
     # 한국어 홈은 «./» — 옛 장들이 쓰던 주소 그대로
-    return "./" if lang == "ko" else "index-en.html"
+    return "./" if lang == "ko" else f"index-{lang}.html"
 
 
 def index_href(lang):
-    return "index.html" if lang == "ko" else "index-en.html"
+    return "index.html" if lang == "ko" else f"index-{lang}.html"
 
 
 def abs_url(path):
@@ -541,7 +621,7 @@ def head(lang, title, desc, path, alt_path, noindex=False, preload=None):
     if alt_path:
         lines += [f'<link rel="alternate" hreflang="{l}" href="{abs_url(h)}">' for l, h in hrefs.items()]
         lines.append(f'<link rel="alternate" hreflang="x-default" href="{abs_url(hrefs["ko"])}">')
-    alt_locales = [LOCALE[l] for l in (hrefs or {"ko": 1, "en": 1}) if l != lang]
+    alt_locales = [LOCALE[l] for l in (hrefs or dict.fromkeys(LANGS)) if l != lang]
     # og:image 하나를 모든 장이 같이 쓴다 — 카카오톡·메신저 미리보기용.
     lines += ['<meta property="og:type" content="website">',
               '<meta property="og:site_name" content="Sardina Studio">',
@@ -615,7 +695,7 @@ def header(lang, here, hrefs):
 def footer(lang, hrefs):
     s = STR[lang]
     sns = "".join(f'<a href="{esc(u)}" rel="noopener">{esc(n)}</a>' for n, u in STUDIO["sns"])
-    biz = [(ko if lang == "ko" else en, v) for ko, en, v in STUDIO["biz"] if v]
+    biz = [(ko if lang == "ko" else en, v) for ko, en, v in STUDIO["biz"] if v]   # 일본어는 영어 이름을 쓴다
     biz_html = ""
     if biz:
         biz_html = ('\n    <p class="ft-biz">' + " · ".join(
@@ -769,8 +849,9 @@ def index_page(lang):
 </section>
 
 </main>"""
-    desc = (f"Sardina Studio — {names}. 모바일 게임 스튜디오." if lang == "ko"
-            else f"Sardina Studio — {names}. A mobile game studio.")
+    desc = {"ko": f"Sardina Studio — {names}. 모바일 게임 스튜디오.",
+            "en": f"Sardina Studio — {names}. A mobile game studio.",
+            "ja": f"Sardina Studio — {names}。モバイルゲームスタジオ。"}[lang]
     return shell(lang, title="Sardina Studio", desc=desc,
                  path=index_href(lang), alt=index_href(other(lang)), body=body,
                  here="home", body_class="p-home has-hero")
@@ -956,6 +1037,50 @@ def faq(lang):
 확인하실 수 있습니다.</p>"""),
             ]),
         ]
+    if lang == "ja":
+        return [
+            ("bug", "不具合・エラー", [
+                ("bug-report", "ゲームが止まる、動作がおかしい。",
+                 f"""<p>次の内容を一緒にお送りいただくと、原因の特定にとても役立ちます。</p>
+<ul><li>ゲーム名</li><li>端末の機種名と Android のバージョン</li><li>アプリのバージョン</li>
+<li>いつ、何をしているときに起きたか</li><li>スクリーンショットや画面録画(あれば)</li></ul>
+<p><a href="{bug_mail}">不具合報告のメールを書く</a></p>"""),
+                ("app-version", "アプリのバージョンはどこで確認できますか？",
+                 "<p>Android の<b>設定 › アプリ</b>でゲームを選ぶと、画面の下のほうにバージョンが"
+                 "表示されます。端末によってメニュー名が少し異なる場合があります。</p>"),
+            ]),
+            ("payment", "お支払い・返金", [
+                ("missing-item", "購入したのにアイテムが届きません。",
+                 f"""<p>Google Play の領収書メールにある<b>注文番号</b>と、ゲーム名、購入した日時を
+メールでお送りください。</p>
+<p><a href="{pay_mail}">お支払いについてメールを書く</a></p>"""),
+                ("refund", "返金してほしい。",
+                 f"""<p>お支払いは Google Play が処理しており、スタジオはカード情報を受け取りません。
+返金は Google Play ヘルプの <a href="{REFUND_URL['ja']}" rel="noopener">「Google Play で払い戻しをリクエストする」</a>
+の案内に沿ってリクエストできます。</p>
+<p>Google は、購入から48時間を過ぎた項目についてはデベロッパーに問い合わせるよう案内しています。
+その場合は注文番号を添えてメールでお送りください。</p>"""),
+            ]),
+            ("restore", "データの復旧", [
+                ("lost-progress", "機種変更やアプリの削除で記録が消えました。",
+                 f"""<p>サーバーへのバックアップは <b>Google アカウントを連携した場合のみ</b>行われます。
+連携していない場合、記録は端末にのみ保存され、アプリを削除すると一緒に消えます
+(<a href="{priv}#s3">プライバシーポリシー 第3項</a>)。</p>
+<p>Google アカウントを連携していたのに記録が表示されない場合は、ゲーム名と状況をメールでお知らせください。</p>
+<p><a href="{rest_mail}">復旧についてメールを書く</a></p>"""),
+            ]),
+            ("account", "アカウント削除・個人情報", [
+                ("delete", "アカウントとデータを削除したい。",
+                 f"""<p>依頼の方法と、削除されるもの・残るものを<a href="{dele}">アカウント削除</a>の案内に
+まとめています。</p>"""),
+                ("ads", "パーソナライズ広告を受け取りたくない。",
+                 f"""<p>Android の<b>設定 › プライバシー › 広告</b>で広告 ID を削除またはリセットできます。
+詳しくは<a href="{priv}#s7">プライバシーポリシー 第7項</a>をご覧ください。</p>"""),
+                ("data", "ゲームはどのような情報を扱いますか？",
+                 f"""<p>スタジオのすべてのゲームに適用される<a href="{priv}">プライバシーポリシー</a>に記載しています。
+ゲームごとに扱う項目は、各ゲームの Google Play ストアページの「データ セーフティ」でご確認いただけます。</p>"""),
+            ]),
+        ]
     return [
         ("bug", "Bugs & errors", [
             ("bug-report", "The game freezes or behaves oddly.",
@@ -1080,9 +1205,9 @@ def support_page(lang):
 </section>
 
 </main>"""
-    desc = ("Sardina Studio 고객지원 — 자주 묻는 질문, 버그 신고, 결제·환불, 데이터 복구, 계정 삭제."
-            if lang == "ko" else
-            "Sardina Studio Support — FAQ, bug reports, payments and refunds, data recovery, account deletion.")
+    desc = {"ko": "Sardina Studio 고객지원 — 자주 묻는 질문, 버그 신고, 결제·환불, 데이터 복구, 계정 삭제.",
+            "en": "Sardina Studio Support — FAQ, bug reports, payments and refunds, data recovery, account deletion.",
+            "ja": "Sardina Studio サポート — よくある質問、不具合の報告、お支払い・返金、データの復旧、アカウント削除。"}[lang]
     return shell(lang, title=s["s_title"] + " · Sardina Studio", desc=desc,
                  path=page_name("support", lang), alt=page_name("support", other(lang)),
                  body=body, here="support", body_class="p-support")
@@ -1164,6 +1289,66 @@ def delete_page(lang):
  </div>
 </main>"""
         desc = "Sardina Studio 게임의 계정 및 데이터 삭제를 요청하는 방법."
+    elif lang == "ja":
+        # 한국어 본문을 뜻 그대로 옮긴 것 — 본문을 고치면 세 언어를 같이 고친다.
+        title = "アカウント削除"
+        body = f"""<main class="page">
+ <div class="read">
+
+  <div class="hero doc">
+    <p class="eyebrow">Sardina Studio</p>
+    <h1>アカウント削除</h1>
+    <p class="lede">Sardina Studio のゲームのアカウントと保存されたデータを
+      <strong>削除いたします。</strong> 下記のアドレスまでメールでご連絡ください。</p>
+  </div>
+
+  <section id="how">
+    <h2><span class="num">01</span> 依頼の方法</h2>
+
+    <div class="callout">
+      <p><strong><a href="mailto:{MAIL}?subject=Account%20deletion%20request">{MAIL}</a></strong>
+      までメールをお送りください。次の2点をご記入いただくとスムーズです。</p>
+    </div>
+
+    <ul>
+      <li><b>ゲーム名</b> — 例: Space Smasher</li>
+      <li><b>ログインに使った Google アカウントのアドレス</b> — そのアカウントで保存されたデータを探します。</li>
+    </ul>
+
+    <p>ご本人確認のため、<b>ご依頼のメールアドレスはログインに使った Google アカウントと
+    同じである必要があります。</b> 異なる場合は、確認のためもう一度お尋ねすることがあります。</p>
+  </section>
+
+  <section id="what">
+    <h2><span class="num">02</span> 削除されるもの</h2>
+
+    <table>
+      <thead><tr><th>削除されるもの</th><th>残るもの</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>アカウント識別子、サーバーにバックアップされたゲームの記録(スコア・通貨・進行状況)、
+              ニックネーム、ランキングの記録、メールボックス</td>
+          <td>決済の領収情報 — <b>韓国の法律により5年間の保管が義務づけられています</b>。
+              ゲームの進行状況とは紐づきません</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><b>端末に保存されたデータは、アプリを削除すると一緒に消えます。</b>
+    このご依頼で削除されるのはサーバー側のデータです。</p>
+  </section>
+
+  <section id="when">
+    <h2><span class="num">03</span> 処理について</h2>
+    <p>ご依頼を確認したうえで処理し、結果をご返信します。
+    一度削除したものは<b>元に戻せません。</b></p>
+  </section>
+
+  <p class="back"><a href="{page_name('privacy', lang)}">← プライバシーポリシー</a></p>
+
+ </div>
+</main>"""
+        desc = "Sardina Studio のゲームのアカウントとデータの削除を依頼する方法。"
     else:
         title = "Delete your account"
         body = f"""<main class="page">
@@ -1258,7 +1443,8 @@ def not_found_page():
     <p>{k['nf_p']}</p>
     <p lang="en" class="nf-en">{e['nf_title']}. {e['nf_p']}</p>
     <p class="nf-links"><a class="btn btn-primary" href="./">{k['home']}</a>
-      <a class="btn btn-ghost" href="index-en.html" lang="en">Home (English)</a></p>
+      <a class="btn btn-ghost" href="index-en.html" lang="en">Home (English)</a>
+      <a class="btn btn-ghost" href="index-ja.html" lang="ja">ホーム (日本語)</a></p>
   </div>
 </main>"""
     page = shell("ko", title=k["nf_title"] + " · Sardina Studio", desc=k["nf_p"],
@@ -1298,16 +1484,15 @@ if __name__ == "__main__":
         sync_game_pack(g)
     print("찍는다:")
     pairs = [("index.html", "index-en.html")]
-    write("index.html", index_page("ko"))
-    write("index-en.html", index_page("en"))
+    for lang in LANGS:
+        write(index_href(lang), index_page(lang))
     for g in GAMES:
-        write(page_name(g["slug"], "ko"), game_page(g, "ko"))
-        write(page_name(g["slug"], "en"), game_page(g, "en"))
+        for lang in LANGS:
+            write(page_name(g["slug"], lang), game_page(g, lang))
         pairs.append((page_name(g["slug"], "ko"), page_name(g["slug"], "en")))
-    write("support.html", support_page("ko"))
-    write("support-en.html", support_page("en"))
-    write("delete-account.html", delete_page("ko"))
-    write("delete-account-en.html", delete_page("en"))
+    for lang in LANGS:
+        write(page_name("support", lang), support_page(lang))
+        write(page_name("delete-account", lang), delete_page(lang))
     # 개인정보처리방침 · 이용약관은 두 장을 먼저 다 읽고 나서 쓴다(읽는 파일이 곧 쓰는 파일이다)
     for slug in ("privacy", "terms"):
         doc = {lang: legal_page(slug, lang) for lang in variants(slug + ".html")}

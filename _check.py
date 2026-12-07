@@ -14,7 +14,7 @@
 import io, os, subprocess, sys
 from html.parser import HTMLParser
 from pathlib import Path
-from _gen import GAME_PACKS, page_name, variants
+from _gen import GAME_PACKS, LANGS, page_name, variants
 from urllib.parse import urlsplit, unquote
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -120,7 +120,7 @@ for name, p in parsed.items():
 # 숨김으로 되돌렸을 때 옛 상세 주소와 그림이 남는 경우도 잡는다.
 hidden_pages = set()
 for g in GAME_PACKS:
-    detail = {page_name(g["slug"], lang) for lang in ("ko", "en")}
+    detail = {page_name(g["slug"], lang) for lang in LANGS}
     if not g["published"]:
         hidden_pages.update(detail)
     for name in detail:
