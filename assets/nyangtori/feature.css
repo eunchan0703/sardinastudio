@@ -1,0 +1,11 @@
+.game-cover { overflow: hidden; border-radius: var(--r); }
+.game-cover img, .game-features img { display: block; width: 100%; height: auto; }
+.g-card-art:has(.game-cover) { background: #17132c; }
+.g-card-art .game-cover { width: 100%; }
+.game-features { display: grid; grid-template-columns: 1fr; gap: 18px; }
+.game-features figure { margin: 0; min-width: 0; }
+.game-features a { display: block; border-radius: var(--r); overflow: hidden; }
+@media (min-width: 840px) {
+  .game-features { grid-template-columns: 2fr 1fr; gap: 14px; align-items: center; }
+  .game-features figure:first-child { grid-row: span 2; }
+}
