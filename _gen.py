@@ -796,7 +796,7 @@ def index_page(lang):
         <div class="g-card-body">
           <img class="g-card-icon" src="assets/{g['icon']}" alt="" width="160" height="160" loading="lazy">
           <div class="g-card-text">
-            <h3><a class="g-card-link" href="{page_name(g['slug'], lang)}">{esc(t['name'])}</a></h3>
+            <h3><a class="g-card-link" href="{page_name(g['slug'], lang)}">{esc(t['name']).replace('：', '：<wbr>')}</a></h3>
             <p>{esc(t['facts'][0])}</p>
           </div>
           {store_link(g, lang, "g-card-store")}

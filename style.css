@@ -255,7 +255,7 @@ p { margin: 0 0 14px; }
 .g-card:hover .g-card-art .show { transform: scale(1.04); }
 .g-card-body { display: flex; align-items: center; gap: 14px; padding: 16px 2px 0; }
 .g-card-icon { width: 52px; flex: none; border-radius: 22%; }
-.g-card-text { flex: 1; min-width: 0; }
+.g-card-text { flex: 1; min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
 .g-card h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
 .g-card-link { text-decoration: none; }
 .g-card-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
