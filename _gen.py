@@ -1227,8 +1227,8 @@ def delete_page(lang):
     허용한다 — *"a customer service email or a form they can submit a request
     through"*.
 
-    ★ 2026-10 개편 때 <main> 안의 글은 한 글자도 안 바꿨다 — 법적 문구라 사장님 확인
-      없이는 고치지 않는다. 바꾼 것은 껍데기(머리말·바닥글·스타일)뿐이다.
+    ★ <main> 안의 글은 법적 문구다 — 사장님 확인 없이는 고치지 않는다.
+      냥토리 절(게임 안 삭제 · 게스트 · 남는 기록과 기간)은 개인정보처리방침 7항과 같은 말이어야 한다.
     """
     if lang == "ko":
         title = "계정 삭제"
@@ -1251,12 +1251,21 @@ def delete_page(lang):
     </div>
 
     <ul>
-      <li><b>게임 이름</b> — 예: 우주뿌셔</li>
+      <li><b>게임 이름</b> — 예: 냥토리</li>
       <li><b>로그인에 쓰신 구글 계정 주소</b> — 그 계정으로 저장된 것을 찾습니다.</li>
     </ul>
 
     <p>본인 확인을 위해 <b>요청하신 메일 주소가 로그인에 쓰신 구글 계정과
     같아야 합니다.</b> 다르면 확인을 위해 한 번 더 여쭐 수 있습니다.</p>
+
+    <h3>냥토리 (Nyangtori: Idle)</h3>
+    <ul>
+      <li><b>게임 안에서 바로</b> — <b>설정 &gt; 계정 삭제</b>를 누르면 서버의 계정과 데이터가
+          바로 지워집니다. 메일을 보내실 필요가 없습니다.</li>
+      <li><b>메일로</b> — 게임에 들어갈 수 없으면 위 주소로 요청해 주세요.
+          게스트 계정(구글 계정에 연결하지 않은 계정)은 구글 계정 주소 대신
+          <b>게임 안 닉네임</b>을 적어 주세요.</li>
+    </ul>
   </section>
 
   <section id="what">
@@ -1276,6 +1285,25 @@ def delete_page(lang):
 
     <p><b>기기에 저장된 것은 앱을 지우면 함께 사라집니다.</b>
     서버 쪽만 이 요청으로 지워집니다.</p>
+
+    <h3>냥토리에서 남는 기록과 기간</h3>
+    <p>계정을 지워도 아래 기록은 적힌 기간 동안 남았다가 자동으로 지워집니다.</p>
+    <table>
+      <thead><tr><th>남는 기록</th><th>기간</th></tr></thead>
+      <tbody>
+        <tr><td>결제 · 루비가 오간 거래, 루비 · 열쇠 뽑기 기록 (가명으로 보관)</td>
+            <td><b>5년</b> — 전자상거래법 시행령 제6조</td></tr>
+        <tr><td>광고 · 무료 뽑기 기록 (가명으로 보관)</td>
+            <td><b>1년</b> — 확률 관련 분쟁 처리</td></tr>
+        <tr><td>접속 기록 (접속 일시 · IP 주소)</td>
+            <td><b>3개월</b> — 통신비밀보호법 시행령 제41조</td></tr>
+        <tr><td>거래 기록 (뽑기 · 합성 · 우편 수령 등의 처리 결과)</td>
+            <td><b>31일</b></td></tr>
+        <tr><td>서버 운영 기록</td><td><b>30일</b></td></tr>
+        <tr><td>이용 통계 · 오류 기록</td>
+            <td>이용 통계 최대 <b>14개월</b>, 오류 기록 <b>90일</b></td></tr>
+      </tbody>
+    </table>
   </section>
 
   <section id="when">
@@ -1311,12 +1339,21 @@ def delete_page(lang):
     </div>
 
     <ul>
-      <li><b>ゲーム名</b> — 例: Space Smasher</li>
+      <li><b>ゲーム名</b> — 例: ニャントリ</li>
       <li><b>ログインに使った Google アカウントのアドレス</b> — そのアカウントで保存されたデータを探します。</li>
     </ul>
 
     <p>ご本人確認のため、<b>ご依頼のメールアドレスはログインに使った Google アカウントと
     同じである必要があります。</b> 異なる場合は、確認のためもう一度お尋ねすることがあります。</p>
+
+    <h3>ニャントリ (Nyangtori: Idle)</h3>
+    <ul>
+      <li><b>ゲーム内ですぐに</b> — <b>設定 &gt; アカウント削除</b>を押すと、サーバー上のアカウントと
+          データが直ちに削除されます。メールを送る必要はありません。</li>
+      <li><b>メールで</b> — ゲームに入れない場合は、上記のアドレスまでご依頼ください。
+          ゲストアカウント(Google アカウントに連携していないアカウント)の場合は、
+          Google アカウントのアドレスの代わりに<b>ゲーム内のニックネーム</b>をご記入ください。</li>
+    </ul>
   </section>
 
   <section id="what">
@@ -1336,6 +1373,25 @@ def delete_page(lang):
 
     <p><b>端末に保存されたデータは、アプリを削除すると一緒に消えます。</b>
     このご依頼で削除されるのはサーバー側のデータです。</p>
+
+    <h3>ニャントリで残る記録と期間</h3>
+    <p>アカウントを削除しても、次の記録は記載の期間だけ残り、その後自動的に削除されます。</p>
+    <table>
+      <thead><tr><th>残る記録</th><th>期間</th></tr></thead>
+      <tbody>
+        <tr><td>決済・ルビーのやり取りが発生した取引、ルビー・鍵によるガチャの記録(仮名で保管)</td>
+            <td><b>5年</b> — 韓国 電子商取引法施行令 第6条</td></tr>
+        <tr><td>広告・無料ガチャの記録(仮名で保管)</td>
+            <td><b>1年</b> — 確率に関する紛争への対応</td></tr>
+        <tr><td>接続記録(接続日時・IP アドレス)</td>
+            <td><b>3か月</b> — 韓国 通信秘密保護法施行令 第41条</td></tr>
+        <tr><td>取引記録(ガチャ・合成・メール受け取りなどの処理結果)</td>
+            <td><b>31日</b></td></tr>
+        <tr><td>サーバー運用記録</td><td><b>30日</b></td></tr>
+        <tr><td>利用統計・エラー記録</td>
+            <td>利用統計は最大<b>14か月</b>、エラー記録は<b>90日</b></td></tr>
+      </tbody>
+    </table>
   </section>
 
   <section id="when">
@@ -1370,12 +1426,21 @@ def delete_page(lang):
     </div>
 
     <ul>
-      <li><b>Game name</b> — for example, Space Smasher</li>
+      <li><b>Game name</b> — for example, Nyangtori: Idle</li>
       <li><b>The Google account you signed in with</b> — we use it to find your saved data.</li>
     </ul>
 
     <p>To verify it is really you, <b>please write from the same Google account
     you signed in with.</b> If it differs we may ask one follow-up question.</p>
+
+    <h3>Nyangtori: Idle</h3>
+    <ul>
+      <li><b>In the game, right away</b> — tap <b>Settings &gt; Delete account</b>. Your server
+          account and data are deleted immediately. No email is needed.</li>
+      <li><b>By email</b> — if you cannot open the game, write to the address above.
+          For a guest account (one not linked to a Google account), give us your
+          <b>in-game nickname</b> instead of a Google account address.</li>
+    </ul>
   </section>
 
   <section id="what">
@@ -1395,6 +1460,26 @@ def delete_page(lang):
 
     <p><b>Anything stored on your device is removed when you uninstall the app.</b>
     This request covers the server side.</p>
+
+    <h3>Nyangtori: records that are kept, and for how long</h3>
+    <p>Even after your account is deleted, the records below stay for the period shown
+    and are then deleted automatically.</p>
+    <table>
+      <thead><tr><th>Kept</th><th>Period</th></tr></thead>
+      <tbody>
+        <tr><td>Transactions involving payments or rubies, and ruby/key draws (kept under a pseudonym)</td>
+            <td><b>5 years</b> — Korean E-Commerce Consumer Protection Act Enforcement Decree, Art. 6</td></tr>
+        <tr><td>Ad and free draw records (kept under a pseudonym)</td>
+            <td><b>1 year</b> — handling probability disputes</td></tr>
+        <tr><td>Access logs (access time and IP address)</td>
+            <td><b>3 months</b> — Korean Protection of Communications Secrets Act Enforcement Decree, Art. 41</td></tr>
+        <tr><td>Transaction records (results of draws, merges, mail claims and so on)</td>
+            <td><b>31 days</b></td></tr>
+        <tr><td>Server operation logs</td><td><b>30 days</b></td></tr>
+        <tr><td>Usage statistics and crash reports</td>
+            <td>Usage statistics up to <b>14 months</b>, crash reports <b>90 days</b></td></tr>
+      </tbody>
+    </table>
   </section>
 
   <section id="when">
